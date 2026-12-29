@@ -30,7 +30,7 @@ pub fn source_date() -> Option<u64> {
 }
 
 pub fn release_notes_url() -> String {
-    format!("https://github.com/xevrion/hatchzip/releases/tag/v{VERSION}")
+    format!("https://github.com/12ecember93/12e-zip/releases/tag/v{VERSION}")
 }
 
 pub fn now() -> u64 {

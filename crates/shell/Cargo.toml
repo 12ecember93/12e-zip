@@ -1,6 +1,6 @@
 [package]
 name = "hatchzip-shell"
-description = "Adds HatchZip to the file manager's right-click menu on Windows, macOS and Linux."
+description = "Adds 12e-zip to Windows Explorer's right-click menu."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

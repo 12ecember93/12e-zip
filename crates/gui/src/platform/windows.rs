@@ -340,7 +340,7 @@ fn update_url_for(packaged: bool, exe_dir: Option<&Path>, local_appdata: Option<
     match install_kind(dir, local_appdata) {
         InstallKind::Setup => super::download_url("HatchZip-x64-setup.exe"),
         InstallKind::Msi => super::download_url("HatchZip-x64.msi"),
-        InstallKind::Portable => super::download_url("HatchZip-x64-portable.zip"),
+        InstallKind::Portable => super::download_url("12e-zip-x64-portable.zip"),
     }
 }
 
@@ -901,7 +901,7 @@ mod tests {
         let local = local_appdata(tmp.path());
         assert_eq!(
             update_url_for(false, Some(app.as_path()), Some(local.as_path())),
-            "https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x64-portable.zip"
+            "https://github.com/12ecember93/12e-zip/releases/latest/download/12e-zip-x64-portable.zip"
         );
     }
 
@@ -922,7 +922,7 @@ mod tests {
         let local = local_appdata(tmp.path());
         assert_eq!(
             update_url_for(false, None, Some(local.as_path())),
-            "https://github.com/xevrion/hatchzip/releases/latest"
+            "https://github.com/12ecember93/12e-zip/releases/latest"
         );
     }
 

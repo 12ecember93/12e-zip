@@ -8,16 +8,16 @@ members = ["crates/core", "crates/cli", "crates/shell", "crates/gui", "crates/an
 exclude = ["fuzz", "android/probe/native", "vendor/lzma-rust2", "vendor/ruzstd", "vendor/unrar-ng-sys", "vendor/tar"]
 
 [workspace.package]
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 # Match the toolchain used in CI.
 rust-version = "1.95"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/xevrion/hatchzip"
-homepage = "https://hatchzip.dev"
+repository = "https://github.com/12ecember93/12e-zip"
+homepage = "https://github.com/12ecember93/12e-zip"
 
 [workspace.dependencies]
-hatchzip-core = { path = "crates/core", version = "0.2.0" }
+hatchzip-core = { path = "crates/core", version = "0.2.1" }
 anyhow = "1.0.104"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
