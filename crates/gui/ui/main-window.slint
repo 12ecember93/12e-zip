@@ -533,7 +533,7 @@ export component MainWindow inherits Window {
     callback pack-open-folder();
     callback pack-back();
 
-    title: root.screen == Screen.opened ? root.archive-name + " - HatchZip" : root.screen == Screen.pack ? root.pack.folder-name + " - HatchZip" : "HatchZip";
+    title: root.screen == Screen.opened ? root.archive-name + " - 12e-zip" : root.screen == Screen.pack ? root.pack.folder-name + " - 12e-zip" : "12e-zip";
     preferred-width: 980px;
     preferred-height: 660px;
     min-width: 640px;
@@ -586,7 +586,7 @@ export component MainWindow inherits Window {
             }
             MenuSeparator { }
             MenuItem {
-                title: @tr("About HatchZip");
+                title: "About 12e-zip";
                 activated => {
                     root.about();
                 }

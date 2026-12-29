@@ -74,7 +74,7 @@ pub fn run(mut args: TaskArgs, queue: Option<Owner>) -> Result<()> {
             .invoke_destination_missing_settings(dir.display().to_string().into());
         eprintln!("hatchzip-gui: {text}");
         rfd::MessageDialog::new()
-            .set_title("HatchZip")
+            .set_title("12e-zip")
             .set_description(text.as_str())
             .set_level(rfd::MessageLevel::Error)
             .set_buttons(rfd::MessageButtons::Ok)
@@ -126,7 +126,7 @@ pub fn not_handed_over(archives: &[PathBuf]) -> Result<()> {
         .invoke_queue_not_handed_over(names.join(", ").into());
     eprintln!("hatchzip-gui: {text}");
     rfd::MessageDialog::new()
-        .set_title("HatchZip")
+        .set_title("12e-zip")
         .set_description(text.as_str())
         .set_level(rfd::MessageLevel::Warning)
         .set_buttons(rfd::MessageButtons::Ok)

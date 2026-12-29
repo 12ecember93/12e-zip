@@ -72,7 +72,7 @@ where
 
 /// The page that lists every file of the newest release. The app opens it
 /// when it cannot tell which file the running install needs.
-pub const RELEASES: &str = "https://github.com/xevrion/hatchzip/releases/latest";
+pub const RELEASES: &str = "https://github.com/12ecember93/12e-zip/releases/latest";
 
 /// The newest build of one file of that release, straight from its download
 /// link.

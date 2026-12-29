@@ -127,15 +127,10 @@ jobs:
             if printf '%s\n' "$labels" | grep -qx full-ci; then echo "full-ci label"; all; fi
           fi
           if [ "$rust" = true ] || [ "$bridge" = true ]; then deny=true; fi
-          tests='{"os":"ubuntu-24.04","features":"rar"},{"os":"ubuntu-24.04","features":""}'
-          # Windows in two halves on two runners: its four cores are busy
-          # for about 20 minutes either way, so only more runners help.
+          tests='{"os":"windows-2025","features":"rar"}'
           if [ "$windows" = true ]; then
-            tests="$tests"',{"os":"windows-2025","features":"rar","shard":"1/2"}'
-            tests="$tests"',{"os":"windows-2025","features":"rar","shard":"2/2"}'
+            tests='{"os":"windows-2025","features":"rar"}'
           fi
-          if [ "$macos" = true ]; then tests="$tests"',{"os":"macos-15","features":"rar"}'; fi
-          if [ "$core" = true ]; then tests="$tests"',{"os":"ubuntu-24.04-arm","features":"rar"}'; fi
           {
             echo "rust=$rust"
             echo "bridge=$bridge"
@@ -191,14 +186,8 @@ jobs:
           cargo clippy -p hatchzip-core --all-targets --features rar -- -D warnings
           cargo test -p hatchzip-core --lib -- tarxz:: tarzst::
 
-  # Truncation, free space checks and file renames all behave differently per
-  # OS and filesystem, so main runs the tests on all three; a pull request
-  # runs Linux, and Windows when it touches the code that differs there (see
-  # `changes`). It waits for the quick check, so a formatting slip doesn't
-  # pay for the slow runners.
-  #
-  # With RAR support on every system, as the releases are built, and on
-  # Linux without it too, as `cargo install` and distributions build it.
+  # The supported app target is Windows x64, so the platform tests run there
+  # with RAR support, as the release build does.
   test:
     name: test (${{ matrix.os }}, ${{ matrix.features || 'no rar' }}${{ matrix.shard && format(', {0}', matrix.shard) || '' }})
     needs: [changes, check]
@@ -423,7 +412,7 @@ jobs:
 
   # The update helper, a workspace of its own with its own Cargo.lock and
   # deny.toml (updater/README.md): fmt, clippy and the tests on each system
-  # it ships for, and cargo deny once. The tests serve signed feeds from a
+  # Windows tests and cargo deny once. The tests serve signed feeds from a
   # local HTTP server; nothing reaches GitHub.
   updater:
     name: updater (${{ matrix.os }})
@@ -434,7 +423,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2025]
+        os: [windows-2025]
     defaults:
       run:
         shell: bash

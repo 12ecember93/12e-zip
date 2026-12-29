@@ -10,7 +10,7 @@ export component WhatsNewWindow inherits Window {
     callback release-notes();
     callback dismiss();
 
-    title: "HatchZip";
+    title: "12e-zip";
     preferred-width: Theme.macos ? 420px : 480px;
     min-width: 380px;
     background: Theme.macos ? Theme.canvas : Theme.surface;
@@ -162,7 +162,7 @@ export component UpdateCommandWindow inherits Window {
 export component UpdateAskWindow inherits Window {
     callback answer(bool);
 
-    title: "HatchZip";
+    title: "12e-zip";
     preferred-width: Theme.macos ? 420px : 480px;
     min-width: 380px;
     background: Theme.macos ? Theme.canvas : Theme.surface;
@@ -243,7 +243,7 @@ export component UpdateWindow inherits Window {
 
     property <bool> show-notes: !root.message-only && root.notes != "";
 
-    title: "HatchZip";
+    title: "12e-zip";
     preferred-width: 460px;
     min-width: 400px;
     background: Theme.macos ? Theme.canvas : Theme.surface;

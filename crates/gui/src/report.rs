@@ -28,7 +28,7 @@ pub fn report(error: &anyhow::Error, installer: bool) {
         Sink::Stderr => eprintln!("hatchzip-gui: {text}"),
         Sink::Dialog => {
             rfd::MessageDialog::new()
-                .set_title("HatchZip")
+                .set_title("12e-zip")
                 .set_description(text)
                 .set_level(rfd::MessageLevel::Error)
                 .set_buttons(rfd::MessageButtons::Ok)

@@ -49,7 +49,7 @@ pub fn register(_dirs: &Dirs, gui: &Path) -> Result<Vec<String>> {
         // whose numbers have shifted would leave duplicates behind.
         let _ = hkcu.delete_subkey_all(&path);
         let menu = create(&hkcu, &path)?;
-        set(&menu, &path, "MUIVerb", &"HatchZip")?;
+        set(&menu, &path, "MUIVerb", &"12e-zip")?;
         set(&menu, &path, "Icon", &format!("\"{exe}\",0"))?;
         // An empty SubCommands value turns the entry into a submenu built
         // from its own `shell` key.
@@ -72,7 +72,7 @@ pub fn register(_dirs: &Dirs, gui: &Path) -> Result<Vec<String>> {
     }
     for (path, arg) in FOLDER_KEYS {
         let verb = create(&hkcu, path)?;
-        set(&verb, path, "MUIVerb", &PACK.label)?;
+        set(&verb, path, "MUIVerb", &"Pack with 12e-zip")?;
         set(&verb, path, "Icon", &format!("\"{exe}\",0"))?;
         let command_path = format!(r"{path}\command");
         let command = create(&hkcu, &command_path)?;

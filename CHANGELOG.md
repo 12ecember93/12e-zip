@@ -1,12 +1,19 @@
-# Changelog
+# 12e-zip changelog
 
-Notable changes in each release of HatchZip. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases before 0.2.0 are described on the [releases page](https://github.com/xevrion/hatchzip/releases).
+Notable changes in each release of 12e-zip, a personal Windows portable fork of HatchZip. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases before 0.2.1 are described on the [upstream releases page](https://github.com/xevrion/hatchzip/releases).
 
-Numbers in parentheses are pull requests, as in `https://github.com/xevrion/hatchzip/pull/<number>`.
+Numbers in parentheses are pull requests, as in `https://github.com/12ecember93/12e-zip/pull/<number>`.
 
 When a version is tagged, the release workflow publishes its section below as the GitHub release notes. The notes of 0.2.0, tagged before this file existed, were set from its section after publishing.
 
 ## [Unreleased]
+
+## [0.2.1]
+
+### Changed
+
+- Rebranded the personal fork as 12e-zip.
+- Limited published downloads to a portable ZIP for Windows 10 and 11 x64.
 
 ### Added
 

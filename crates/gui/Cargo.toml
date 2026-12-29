@@ -1,6 +1,6 @@
 [package]
 name = "hatchzip-gui"
-description = "The HatchZip desktop app: extract huge archives in place, freeing the archive as it goes."
+description = "The 12e-zip desktop app: extract huge archives in place, freeing the archive as it goes."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
